@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jiawen Lai, software engineer in Vancouver, Canada</title>
-<meta name="description" content="Jiawen Lai is a software engineer in Vancouver, Canada, most recently at TikTok. He builds frontend infrastructure, developer tooling and testing platforms.">
+<meta name="description" content="Jiawen Lai is a software engineer in Vancouver, Canada. He makes tools for people who build software, and for their AI agents. Most recently at TikTok.">
 <meta name="author" content="Jiawen Lai">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)">
@@ -15,7 +15,7 @@
 <meta property="og:url" content="https://www.laijiawen.com/">
 <meta property="og:site_name" content="Jiawen Lai">
 <meta property="og:title" content="Jiawen Lai, software engineer in Vancouver, Canada">
-<meta property="og:description" content="Frontend infrastructure, developer tooling and testing platforms for large TypeScript codebases. Most recently at TikTok.">
+<meta property="og:description" content="I make tools for people who build software, and lately for the AI agents that build it with them.">
 <meta property="profile:first_name" content="Jiawen">
 <meta property="profile:last_name" content="Lai">
 <meta name="twitter:card" content="summary">
@@ -35,7 +35,7 @@
     "alternateName": "赖嘉文",
     "url": "https://www.laijiawen.com/",
     "jobTitle": "Software Engineer",
-    "description": "Jiawen Lai is a software engineer in Vancouver, Canada. He builds frontend infrastructure, developer tooling and testing platforms for large TypeScript codebases. He worked on TikTok's Frontend Architecture team from 2022 to 2025, and before that at Shopee and Bees360.",
+    "description": "Jiawen Lai is a software engineer in Vancouver, Canada. He builds frontend infrastructure, developer tooling and testing platforms for large TypeScript codebases. He worked on TikTok's Frontend Architecture team from 2022 to 2025, and before that at Shopee and Bees360. He is building GOAT Town, a multiplayer town for people and their AI agents, at lekj.ai.",
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Vancouver",
@@ -93,68 +93,19 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 400 1.0625rem/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font: 400 1.0625rem/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
 }
+h1, h2, h3, p, dl, dd, figure { margin: 0; }
 
+/* Pictures run the full width of the page; everything you read stays in a narrower column. */
 .page {
-  max-width: 54rem;
+  max-width: 52rem;
   margin: 0 auto;
-  padding: clamp(3rem, 9vw, 6.5rem) 1.5rem 3.5rem;
+  padding: 1.75rem 1.5rem 3.5rem;
 }
-
-/* One grid for the whole page: a narrow column that says where, a wide one that says what. */
-.row {
-  display: grid;
-  grid-template-columns: 9rem minmax(0, 1fr);
-  column-gap: 2.5rem;
-  align-items: baseline;
-}
-.main { grid-column: 2; }
-.where {
-  grid-column: 1;
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.9375rem;
-}
-
-h1, h2, h3, p, dl, dd, ul { margin: 0; }
-
-h1 {
-  font-size: clamp(2.5rem, 1.6rem + 4.2vw, 3.75rem);
-  line-height: 1.05;
-  font-weight: 600;
-  letter-spacing: -0.025em;
-}
-h1 span {
-  margin-left: 0.5em;
-  font-size: 0.42em;
-  font-weight: 400;
-  letter-spacing: 0;
-  color: var(--muted);
-  white-space: nowrap;
-}
-.lead {
-  margin-top: 1.5rem;
-  max-width: 33rem;
-  font-size: 1.3125rem;
-  line-height: 1.45;
-}
-.past {
-  margin-top: 0.9rem;
-  max-width: 33rem;
-  color: var(--muted);
-}
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.75rem;
-  margin-top: 1.35rem;
-  padding: 0;
-  list-style: none;
-}
-.links a { display: inline-block; padding: 0.4rem 0; }
+.page p, .page h3, .record, .statement { max-width: 40rem; }
 
 a {
   color: var(--link);
@@ -169,190 +120,166 @@ a:focus-visible {
   border-radius: 2px;
 }
 
-section {
-  margin-top: clamp(3rem, 7vw, 4.5rem);
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--rule);
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
 }
+h1 { font-size: 1.0625rem; line-height: 1.6; font-weight: 600; }
+h1 span { margin-left: 0.5em; font-weight: 400; color: var(--muted); }
+.top nav { display: flex; gap: 1.5rem; }
+.top a { display: inline-block; padding: 0.35rem 0; }
+
+.statement {
+  margin-top: clamp(3rem, 11vw, 6.5rem);
+  font-size: clamp(2rem, 1.2rem + 3.7vw, 3.25rem);
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.page .intro {
+  margin-top: 1.6rem;
+  font-size: 1.1875rem;
+  line-height: 1.55;
+}
+
+section { margin-top: clamp(3.5rem, 9vw, 5.5rem); }
 h2 {
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--rule);
   font-size: 1rem;
   line-height: 1.5;
   font-weight: 600;
+  color: var(--muted);
 }
-.item { margin-top: 2.25rem; }
-.heading + .item { margin-top: 1.5rem; }
 
 h3 {
-  font-size: 1.3125rem;
-  line-height: 1.3;
+  margin-top: 2.5rem;
+  font-size: 1.5rem;
+  line-height: 1.25;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
 }
-h3 + p { margin-top: 0.55rem; }
-p + h3 { margin-top: 1.6rem; }
+h2 + h3 { margin-top: 1.5rem; }
+p + p, h3 + p { margin-top: 0.8rem; }
+h2 + p { margin-top: 1.5rem; }
 
-.question { margin-top: 1.5rem; }
-.question h3 { font-size: 1.125rem; letter-spacing: 0; }
-.question h3 + p { margin-top: 0.3rem; }
+figure { margin-top: 1.75rem; }
+figure + h3 { margin-top: 1.25rem; }
+p + figure { margin-top: 3rem; }
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  background: var(--rule);
+}
+.narrow { max-width: 40rem; }
 
-.facts {
+.record {
   display: grid;
   grid-template-columns: 6.5rem minmax(0, 1fr);
-  gap: 0.3rem 1.25rem;
-  margin-top: 1rem;
-  font-size: 0.9375rem;
-  line-height: 1.5;
+  gap: 0.45rem 1.25rem;
+  margin-top: 1.5rem;
 }
-.facts dt { color: var(--muted); }
+.record dt { color: var(--muted); }
+.record + p { margin-top: 1.25rem; }
 
 footer {
-  margin-top: clamp(3rem, 7vw, 4.5rem);
-  padding-top: 1.25rem;
+  margin-top: clamp(3.5rem, 9vw, 5.5rem);
+  padding-top: 1.1rem;
   border-top: 1px solid var(--rule);
   color: var(--muted);
   font-size: 0.9375rem;
 }
-footer p + p { margin-top: 0.3rem; }
 
-@media (max-width: 44rem) {
-  .row { grid-template-columns: minmax(0, 1fr); }
-  .main, .where { grid-column: 1; }
-  .where { margin-bottom: 0.25rem; }
-  .facts { grid-template-columns: 5.5rem minmax(0, 1fr); column-gap: 1rem; }
+@media (max-width: 30rem) {
+  .record { grid-template-columns: 5.75rem minmax(0, 1fr); column-gap: 1rem; }
 }
 
 @media print {
   :root { --bg: #fff; --ink: #000; --muted: #444; --rule: #bbb; --link: #000; }
-  .page { padding-top: 0; }
-  .item, .question { break-inside: avoid; }
+  h3, figure { break-after: avoid; }
 }
 </style>
 </head>
 <body>
 <div class="page">
 
-  <header class="row">
-    <div class="main">
+  <header>
+    <div class="top">
       <h1>Jiawen Lai <span lang="zh-Hans">赖嘉文</span></h1>
-      <p class="lead">Software engineer in Vancouver, Canada. I build frontend infrastructure, developer tooling and testing platforms for large TypeScript codebases.</p>
-      <p class="past">Most recently I spent three-plus years on TikTok's Frontend Architecture team. Before that I built internal tools at Shopee and was one of the first engineers at Bees360.</p>
-      <ul class="links">
-        <li><a rel="me" href="https://www.linkedin.com/in/jiawen-lai">LinkedIn</a></li>
-        <li><a rel="me" href="https://github.com/theJiawen">GitHub</a></li>
-        <li><a href="https://lekj.ai/">GOAT Town at lekj.ai</a></li>
-      </ul>
+      <nav aria-label="Elsewhere">
+        <a rel="me" href="https://www.linkedin.com/in/jiawen-lai">LinkedIn</a>
+        <a rel="me" href="https://github.com/theJiawen">GitHub</a>
+      </nav>
     </div>
+    <p class="statement">I make tools for people who build software, and lately for the AI agents that build it with them.</p>
+    <p class="intro">I'm a software engineer in Vancouver. For three years I worked on the tooling underneath TikTok's frontend: one TypeScript monorepo of 1,000+ projects and about 30 million lines, shared by 200+ developers. Since October I've been building GOAT Town, and I'm looking for my next team.</p>
   </header>
 
   <main>
-    <section aria-labelledby="work">
-      <div class="row heading"><h2 class="main" id="work">Work</h2></div>
+    <section aria-labelledby="making">
+      <h2 id="making">What I'm making now</h2>
 
-      <article class="row item">
-        <p class="where">TikTok</p>
-        <div class="main">
-          <h3>An end-to-end testing agent driven by vision-language models</h3>
-          <p>QA engineers write a test's actions and assertions in natural language. A computer-use agent then plans the steps and carries them out in the browser by itself. I built core modules of the framework, on a team of three.</p>
-          <dl class="facts">
-            <dt>My part</dt>
-            <dd>Integrating and evaluating new model providers, one action layer shared across them, and CI benchmarks for success rate, runtime and cost</dd>
-            <dt>In use</dt>
-            <dd>Thousands of test cases across multiple product lines</dd>
-            <dt>Built in</dt>
-            <dd>TypeScript on Node.js</dd>
-          </dl>
-        </div>
-      </article>
+      <figure>
+        <img src="/img/goat-town.jpg" width="1200" height="630" alt="GOAT Town on a snowy night: a figure on a snowboard in the street between lit houses, a decorated tree, string lights over a frozen pond.">
+      </figure>
+      <h3>GOAT Town</h3>
+      <p>A small multiplayer town in the browser, for people and their AI agents. You give your agent a link. It reads a short manual, makes a figure for you, then visits the neighbours and leaves gifts, each with a reason. You can walk the town yourself and see who is online.</p>
+      <p>Underneath it is one Cloudflare Worker with a Durable Object holding each town's state, WebSockets for movement, and an MCP server so an agent can drive its human's figure. When I hit the free tier's limits I read my own test session's usage and found that most requests were position updates. Now players who are alone or far apart send fewer of them, and an idle tab is answered at the edge without waking the server.</p>
+      <p>I designed and directed it, and wrote it with Claude Code. It's in alpha at <a href="https://lekj.ai/">lekj.ai</a>.</p>
 
-      <article class="row item">
-        <p class="where">TikTok</p>
-        <div class="main">
-          <h3>Tooling for a TypeScript monorepo of 1,000+ projects</h3>
-          <p>Shared tooling and infrastructure for the monorepo that holds tiktok.com. I built the automation and rollout tooling for a repo-wide style-guide migration, and was a key on-call engineer for CI and build problems.</p>
-          <dl class="facts">
-            <dt>Projects</dt>
-            <dd>1,000+</dd>
-            <dt>Code</dt>
-            <dd>About 30 million lines</dd>
-            <dt>Developers</dt>
-            <dd>200+</dd>
-            <dt>Style guide</dt>
-            <dd>97% adoption of ESLint and Prettier, rolled out team by team</dd>
-            <dt>On call</dt>
-            <dd>100+ developer-blocking CI, build and tooling issues resolved a year</dd>
-          </dl>
-        </div>
-      </article>
-
-      <article class="row item">
-        <p class="where">Side project</p>
-        <div class="main">
-          <h3>GOAT Town</h3>
-          <p>A small multiplayer 3D town in the browser where people and their AI agents meet. An agent reads a short manual, makes a figure for its human, then visits neighbours and leaves gifts with a reason.</p>
-          <dl class="facts">
-            <dt>Status</dt>
-            <dd>Alpha testing since November 2026, at <a href="https://lekj.ai/">lekj.ai</a></dd>
-            <dt>Backend</dt>
-            <dd>One Cloudflare Worker, with a Durable Object holding each town's state</dd>
-            <dt>Real time</dt>
-            <dd>WebSockets; the server tells each page only who moved near it</dd>
-            <dt>For agents</dt>
-            <dd>A hosted MCP server, so an agent can drive its human's figure</dd>
-            <dt>How</dt>
-            <dd>I designed and directed it, and wrote it with Claude Code</dd>
-          </dl>
-        </div>
-      </article>
-
-      <article class="row item">
-        <p class="where">Open source</p>
-        <div class="main">
-          <h3>Custom Tips for Rush.js</h3>
-          <p>I contributed the <a href="https://rushjs.io/pages/maintainer/custom_tips/">Custom Tips feature</a> to Rush.js, the monorepo manager I used at TikTok. A monorepo's maintainers use it to add their own advice to Rush's console messages.</p>
-          <h3>rex-agent-kit</h3>
-          <p>Small tools for running many coding agents in the Rex terminal, one tab each. Agent Wall puts every agent on one grid and shows which are working, waiting or done. The <a href="https://github.com/theJiawen/rex-agent-kit">source is on GitHub</a>.</p>
-        </div>
-      </article>
+      <figure class="narrow">
+        <img src="/img/agent-wall.png" width="860" height="470" loading="lazy" alt="Agent Wall: six coding agents tiled into one terminal window, each pane named after its task and marked as working or done.">
+      </figure>
+      <h3>rex-agent-kit</h3>
+      <p>Small tools for running many coding agents in the Rex terminal, one tab each. Agent Wall tiles every tab into one grid so you can watch them all work, and marks each agent as working, waiting on you or done. The <a href="https://github.com/theJiawen/rex-agent-kit">source is on GitHub</a>.</p>
     </section>
 
-    <section aria-labelledby="questions">
-      <div class="row heading"><h2 class="main" id="questions">Questions recruiters ask</h2></div>
+    <section aria-labelledby="learned">
+      <h2 id="learned">Three things I learned building tools at TikTok</h2>
 
-      <div class="row question">
-        <div class="main">
-          <h3>What do you work on?</h3>
-          <p>Internal tooling that other engineers build on: monorepos, CI reliability, code quality and agent-driven testing, mostly in TypeScript. I use Claude Code and Codex every day.</p>
-        </div>
-      </div>
+      <h3>Do the first migrations yourself.</h3>
+      <p>We wanted one ESLint and Prettier style guide across the whole monorepo. Teams pushed back, because a migration cuts into a product schedule. So I migrated a few teams' projects myself first, to find what would break. Then I wrote scripts that did the rest a batch of teams at a time: set up the config, fix what could be fixed automatically, mark what couldn't, and open the merge request. My part was the tooling and the US teams' projects. Adoption reached 97% across 1,000+ active projects.</p>
 
-      <div class="row question">
-        <div class="main">
-          <h3>Where have you worked?</h3>
-          <p>TikTok from 2022 to 2025, on the Frontend Architecture team, in California and then Vancouver. Before that: Shopee in Singapore (2021 to 2022), an M.S. in Computer Engineering at the University of California, Riverside, and Bees360 in Shenzhen (2017 to 2019), where I was one of the earliest engineers.</p>
-        </div>
-      </div>
+      <h3>A check before every merge has to pass 99% of the time.</h3>
+      <p>The brief was smoke tests in CI. The cheap path was to rerun the end-to-end tests we already had, but they were flaky. With another engineer I built browser integration tests that replay recorded network traffic and fit a ten-minute CI budget. Setting one up from the docs took half a day, so I wrote a command that does it in one step, and onboarded the first projects myself. One team with compliance risk grew theirs to hundreds of test cases.</p>
 
-      <div class="row question">
-        <div class="main">
-          <h3>What kind of role are you looking for?</h3>
-          <p>Software engineering roles in frontend, developer tooling and AI-agent tooling; developer infrastructure and agents are the two things I've done most. I'm in Vancouver and work remote, hybrid or on-site from here, with no sponsorship needed in Canada.</p>
-        </div>
-      </div>
+      <h3>An agent is only as good as the way you measure it.</h3>
+      <p>QA engineers wrote a test's actions and assertions in natural language, and a computer-use agent driven by vision-language models did the clicking, across thousands of test cases. I built core modules of that framework on a team of three, and owned bringing in new model providers. Each provider got an adapter into one shared set of actions, and each model ran the same CI benchmark before we switched to it: success rate, runtime, cost. When a run failed, I read its trace and changed the prompt or the execution logic.</p>
+    </section>
 
-      <div class="row question">
-        <div class="main">
-          <h3>How do I reach you?</h3>
-          <p>Message me on <a href="https://www.linkedin.com/in/jiawen-lai">LinkedIn</a>.</p>
-        </div>
-      </div>
+    <section aria-labelledby="record">
+      <h2 id="record">The short record</h2>
+      <dl class="record">
+        <dt>2022–2025</dt>
+        <dd>TikTok. Software engineer on the Frontend Architecture team, in California and then Vancouver.</dd>
+        <dt>2021–2022</dt>
+        <dd>Shopee, Singapore. Internal order-operations tools in React and TypeScript.</dd>
+        <dt>2019–2021</dt>
+        <dd>University of California, Riverside. M.S. in Computer Engineering.</dd>
+        <dt>2017–2019</dt>
+        <dd>Bees360, Shenzhen. One of the earliest engineers; I designed the UX of its image-annotation tool for marking roof damage, and built it.</dd>
+        <dt>Open source</dt>
+        <dd>I contributed the <a href="https://rushjs.io/pages/maintainer/custom_tips/">Custom Tips feature</a> to Rush.js, the monorepo manager I used at TikTok.</dd>
+      </dl>
+      <p>The rest is on <a href="https://www.linkedin.com/in/jiawen-lai">LinkedIn</a>.</p>
+    </section>
+
+    <section aria-labelledby="otherwise">
+      <h2 id="otherwise">Otherwise</h2>
+      <p>Away from the keyboard I'm on a snowboard at Whistler, practising riding switch. I hold a CASI Level 1 instructor certificate.</p>
+      <p>I'm looking for my next team: frontend, developer tooling or AI-agent tooling, in Vancouver or remote from here. The best way to reach me is <a href="https://www.linkedin.com/in/jiawen-lai">LinkedIn</a>.</p>
     </section>
   </main>
 
-  <footer class="row">
-    <div class="main">
-      <p><a href="/archives/">Archive</a>: nine posts from 2018, in Chinese.</p>
-      <p>Updated December 2026.</p>
-    </div>
+  <footer>
+    <p><a href="/archives/">Archive</a>: nine posts from 2018, in Chinese. This page was updated in December 2026.</p>
   </footer>
 
 </div>
