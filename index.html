@@ -1,1109 +1,360 @@
-<!DOCTYPE html>
-<html lang="">
-    <!-- title -->
-
-
-
-
-<!-- keywords -->
-
-
-
-
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" >
-    <meta name="author" content="Jiawen Lai">
-    <meta name="renderer" content="webkit">
-    <meta name="copyright" content="Jiawen Lai">
-    
-    <meta name="keywords" content="赖嘉文,Caren Lai,Jiawen Lai">
-    
-    <meta name="description" content="A Software Engineer's Blog">
-    <meta http-equiv="Cache-control" content="no-cache">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
-    <title>赖嘉文的个人网站 - Jiawen Lai&#39;s personal Website</title>
-    <style type="text/css">
-    @font-face {
-        font-family: 'Oswald-Regular';
-        src: url("/font/Oswald-Regular.ttf");
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jiawen Lai, software engineer in Vancouver, Canada</title>
+<meta name="description" content="Jiawen Lai is a software engineer in Vancouver, Canada, most recently at TikTok. He builds frontend infrastructure, developer tooling and testing platforms.">
+<meta name="author" content="Jiawen Lai">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1f24" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://www.laijiawen.com/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://www.laijiawen.com/">
+<meta property="og:site_name" content="Jiawen Lai">
+<meta property="og:title" content="Jiawen Lai, software engineer in Vancouver, Canada">
+<meta property="og:description" content="Frontend infrastructure, developer tooling and testing platforms for large TypeScript codebases. Most recently at TikTok.">
+<meta property="profile:first_name" content="Jiawen">
+<meta property="profile:last_name" content="Lai">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": "https://www.laijiawen.com/",
+  "inLanguage": "en",
+  "dateModified": "2026-12-02",
+  "mainEntity": {
+    "@type": "Person",
+    "@id": "https://www.laijiawen.com/#jiawen-lai",
+    "name": "Jiawen Lai",
+    "givenName": "Jiawen",
+    "familyName": "Lai",
+    "alternateName": "赖嘉文",
+    "url": "https://www.laijiawen.com/",
+    "jobTitle": "Software Engineer",
+    "description": "Jiawen Lai is a software engineer in Vancouver, Canada. He builds frontend infrastructure, developer tooling and testing platforms for large TypeScript codebases. He worked on TikTok's Frontend Architecture team from 2022 to 2025, and before that at Shopee and Bees360.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Vancouver",
+      "addressRegion": "BC",
+      "addressCountry": "CA"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/jiawen-lai",
+      "https://github.com/theJiawen"
+    ],
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "University of California, Riverside" },
+      { "@type": "CollegeOrUniversity", "name": "Shenzhen University" },
+      { "@type": "Organization", "name": "TikTok" },
+      { "@type": "Organization", "name": "Shopee" },
+      { "@type": "Organization", "name": "Bees360" }
+    ],
+    "knowsAbout": [
+      "Frontend infrastructure",
+      "Developer tooling",
+      "Monorepos",
+      "TypeScript",
+      "React",
+      "CI/CD",
+      "End-to-end testing",
+      "Integration testing",
+      "AI-assisted test automation",
+      "Rush.js"
+    ]
+  }
+}
+</script>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f4f5f7;
+  --ink: #1a1d22;
+  --muted: #5a6270;
+  --rule: #d5d9e0;
+  --link: #2553c7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1f24;
+    --ink: #e7e9ee;
+    --muted: #9ba3b0;
+    --rule: #30353d;
+    --link: #9cbcf5;
+  }
+}
 
-    body {
-        margin: 0;
-    }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1.0625rem/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
 
-    header,
-    footer,
-    .back-top,
-    .sidebar,
-    .container,
-    .site-intro-meta,
-    .toc-wrapper {
-        display: none;
-    }
+.page {
+  max-width: 54rem;
+  margin: 0 auto;
+  padding: clamp(3rem, 9vw, 6.5rem) 1.5rem 3.5rem;
+}
 
-    .site-intro {
-        position: relative;
-        z-index: 3;
-        width: 100%;
-        /* height: 50vh; */
-        overflow: hidden;
-    }
+/* One grid for the whole page: a narrow column that says where, a wide one that says what. */
+.row {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  column-gap: 2.5rem;
+  align-items: baseline;
+}
+.main { grid-column: 2; }
+.where {
+  grid-column: 1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
 
-    .site-intro-placeholder {
-        position: absolute;
-        z-index: -2;
-        top: 0;
-        left: 0;
-        width: calc(100% + 300px);
-        height: 100%;
-        background: repeating-linear-gradient(-45deg, #444 0, #444 80px, #333 80px, #333 160px);
-        background-position: center center;
-        transform: translate3d(-226px, 0, 0);
-        animation: gradient-move 2.5s ease-out 0s infinite;
-    }
+h1, h2, h3, p, dl, dd, ul { margin: 0; }
 
-    @keyframes gradient-move {
-        0% {
-            transform: translate3d(-226px, 0, 0);
-        }
-        100% {
-            transform: translate3d(0, 0, 0);
-        }
-    }
+h1 {
+  font-size: clamp(2.5rem, 1.6rem + 4.2vw, 3.75rem);
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+h1 span {
+  margin-left: 0.5em;
+  font-size: 0.42em;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.lead {
+  margin-top: 1.5rem;
+  max-width: 33rem;
+  font-size: 1.3125rem;
+  line-height: 1.45;
+}
+.past {
+  margin-top: 0.9rem;
+  max-width: 33rem;
+  color: var(--muted);
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  margin-top: 1.35rem;
+  padding: 0;
+  list-style: none;
+}
+.links a { display: inline-block; padding: 0.4rem 0; }
 
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.2em;
+}
+a:hover { text-decoration-thickness: 0.12em; }
+a:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+section {
+  margin-top: clamp(3rem, 7vw, 4.5rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+h2 {
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 600;
+}
+.item { margin-top: 2.25rem; }
+.heading + .item { margin-top: 1.5rem; }
+
+h3 {
+  font-size: 1.3125rem;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+h3 + p { margin-top: 0.55rem; }
+p + h3 { margin-top: 1.6rem; }
+
+.question { margin-top: 1.5rem; }
+.question h3 { font-size: 1.125rem; letter-spacing: 0; }
+.question h3 + p { margin-top: 0.3rem; }
+
+.facts {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 0.3rem 1.25rem;
+  margin-top: 1rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.facts dt { color: var(--muted); }
+
+footer {
+  margin-top: clamp(3rem, 7vw, 4.5rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+footer p + p { margin-top: 0.3rem; }
+
+@media (max-width: 44rem) {
+  .row { grid-template-columns: minmax(0, 1fr); }
+  .main, .where { grid-column: 1; }
+  .where { margin-bottom: 0.25rem; }
+  .facts { grid-template-columns: 5.5rem minmax(0, 1fr); column-gap: 1rem; }
+}
+
+@media print {
+  :root { --bg: #fff; --ink: #000; --muted: #444; --rule: #bbb; --link: #000; }
+  .page { padding-top: 0; }
+  .item, .question { break-inside: avoid; }
+}
 </style>
+</head>
+<body>
+<div class="page">
 
-    <link rel="preload" href= "/css/style.css?v=20180824" as="style" onload="this.onload=null;this.rel='stylesheet'" />
-    <link rel="stylesheet" href= "/css/mobile.css?v=20180824" media="(max-width: 980px)">
-    
-    <!-- /*! loadCSS. [c]2017 Filament Group, Inc. MIT License */
-/* This file is meant as a standalone workflow for
-- testing support for link[rel=preload]
-- enabling async CSS loading in browsers that do not support rel=preload
-- applying rel preload css once loaded, whether supported or not.
-*/ -->
-<script>
-(function( w ){
-	"use strict";
-	// rel=preload support test
-	if( !w.loadCSS ){
-		w.loadCSS = function(){};
-	}
-	// define on the loadCSS obj
-	var rp = loadCSS.relpreload = {};
-	// rel=preload feature support test
-	// runs once and returns a function for compat purposes
-	rp.support = (function(){
-		var ret;
-		try {
-			ret = w.document.createElement( "link" ).relList.supports( "preload" );
-		} catch (e) {
-			ret = false;
-		}
-		return function(){
-			return ret;
-		};
-	})();
-
-	// if preload isn't supported, get an asynchronous load by using a non-matching media attribute
-	// then change that media back to its intended value on load
-	rp.bindMediaToggle = function( link ){
-		// remember existing media attr for ultimate state, or default to 'all'
-		var finalMedia = link.media || "all";
-
-		function enableStylesheet(){
-			link.media = finalMedia;
-		}
-
-		// bind load handlers to enable media
-		if( link.addEventListener ){
-			link.addEventListener( "load", enableStylesheet );
-		} else if( link.attachEvent ){
-			link.attachEvent( "onload", enableStylesheet );
-		}
-
-		// Set rel and non-applicable media type to start an async request
-		// note: timeout allows this to happen async to let rendering continue in IE
-		setTimeout(function(){
-			link.rel = "stylesheet";
-			link.media = "only x";
-		});
-		// also enable media after 3 seconds,
-		// which will catch very old browsers (android 2.x, old firefox) that don't support onload on link
-		setTimeout( enableStylesheet, 3000 );
-	};
-
-	// loop through link elements in DOM
-	rp.poly = function(){
-		// double check this to prevent external calls from running
-		if( rp.support() ){
-			return;
-		}
-		var links = w.document.getElementsByTagName( "link" );
-		for( var i = 0; i < links.length; i++ ){
-			var link = links[ i ];
-			// qualify links to those with rel=preload and as=style attrs
-			if( link.rel === "preload" && link.getAttribute( "as" ) === "style" && !link.getAttribute( "data-loadcss" ) ){
-				// prevent rerunning on link
-				link.setAttribute( "data-loadcss", true );
-				// bind listeners to toggle media back
-				rp.bindMediaToggle( link );
-			}
-		}
-	};
-
-	// if unsupported, run the polyfill
-	if( !rp.support() ){
-		// run once at least
-		rp.poly();
-
-		// rerun poly on an interval until onload
-		var run = w.setInterval( rp.poly, 500 );
-		if( w.addEventListener ){
-			w.addEventListener( "load", function(){
-				rp.poly();
-				w.clearInterval( run );
-			} );
-		} else if( w.attachEvent ){
-			w.attachEvent( "onload", function(){
-				rp.poly();
-				w.clearInterval( run );
-			} );
-		}
-	}
-
-
-	// commonjs
-	if( typeof exports !== "undefined" ){
-		exports.loadCSS = loadCSS;
-	}
-	else {
-		w.loadCSS = loadCSS;
-	}
-}( typeof global !== "undefined" ? global : this ) );
-</script>
-
-    <link rel="icon" href= "/assets/favicon2.ico" />
-    <link rel="preload" href="https://cdn.jsdelivr.net/npm/webfontloader@1.6.28/webfontloader.min.js" as="script" />
-    <link rel="preload" href="https://cdn.jsdelivr.net/npm/jquery@3.3.1/dist/jquery.min.js" as="script" />
-    <link rel="preload" href="/scripts/main.js" as="script" />
-    <link rel="preload" as="font" href="/font/Oswald-Regular.ttf" crossorigin>
-    <link rel="preload" as="font" href="https://at.alicdn.com/t/font_327081_1dta1rlogw17zaor.woff" crossorigin>
-    
-    <!-- fancybox -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.2.5/jquery.fancybox.min.js" defer></script>
-    <!-- 百度统计  -->
-    
-    <script>
-        var _hmt = _hmt || [];
-        (function () {
-        var hm = document.createElement("script");
-        hm.src = "https://hm.baidu.com/hm.js?612abc19987eb353274e306514a41f30";
-        var s = document.getElementsByTagName("script")[0];
-        s.parentNode.insertBefore(hm, s);
-        })();
-    </script>
-    
-    <!-- 谷歌统计  -->
-    
-    <script>
-        (function (i, s, o, g, r, a, m) {
-        i['GoogleAnalyticsObject'] = r; i[r] = i[r] || function () {
-        (i[r].q = i[r].q || []).push(arguments)
-        }, i[r].l = 1 * new Date(); a = s.createElement(o),
-        m = s.getElementsByTagName(o)[0]; a.async = 1; a.src = g; m.parentNode.insertBefore(a, m)
-        })(window, document, 'script', 'https://www.google-analytics.com/analytics.js', 'ga');
-        ga('create', 'UA-125674942-1', 'auto');
-        ga('send', 'pageview');
-    </script>
-    
-
-<meta name="generator" content="Hexo 5.2.0"></head>
-
-    
-        <body class="home-body">
-    
-    
-<header class="header index-header">
-
-    <div class="read-progress"></div>
-    <div class="header-sidebar-menu">&#xe775;</div>
-    <!-- post页的toggle banner  -->
-    
-    <a class="home-link" href=/>Jiawen Lai</a>
-</header>
-    <div class="wrapper">
-        <div class="site-intro" style="
-
-
-
-
-
-
-
-height:50vh;
-">
-    
-    <!-- 主页  -->
-    
-    
-    <!-- 文章页  -->
-            
-    <div class="site-intro-placeholder"></div>
-    <div class="site-intro-img" style="background-image: url(/intro/index-bg.jpg)"></div>
-    <div class="site-intro-meta">
-        <!-- 标题  -->
-        <h1 class="intro-title">
-            <!-- 主页  -->
-            
-            Jiawen Lai
-            <!-- 文章页  -->
-            
-        </h1>
-        <!-- 副标题 -->
-        <p class="intro-subtitle">
-            <!-- 主页副标题  -->
-            
-            
-                A Software Engineer Blog
-            
-            <!-- 文章页  -->
-            
-        </p>
-        <!-- 文章页meta -->
-        
+  <header class="row">
+    <div class="main">
+      <h1>Jiawen Lai <span lang="zh-Hans">赖嘉文</span></h1>
+      <p class="lead">Software engineer in Vancouver, Canada. I build frontend infrastructure, developer tooling and testing platforms for large TypeScript codebases.</p>
+      <p class="past">Most recently I spent three-plus years on TikTok's Frontend Architecture team. Before that I built internal tools at Shopee and was one of the first engineers at Bees360.</p>
+      <ul class="links">
+        <li><a rel="me" href="https://www.linkedin.com/in/jiawen-lai">LinkedIn</a></li>
+        <li><a rel="me" href="https://github.com/theJiawen">GitHub</a></li>
+        <li><a href="https://lekj.ai/">GOAT Town at lekj.ai</a></li>
+      </ul>
     </div>
-</div>
-        <script>
- 
-  // get user agent
-  var browser = {
-    versions: function () {
-      var u = window.navigator.userAgent;
-      return {
-        userAgent: u,
-        trident: u.indexOf('Trident') > -1, //IE内核
-        presto: u.indexOf('Presto') > -1, //opera内核
-        webKit: u.indexOf('AppleWebKit') > -1, //苹果、谷歌内核
-        gecko: u.indexOf('Gecko') > -1 && u.indexOf('KHTML') == -1, //火狐内核
-        mobile: !!u.match(/AppleWebKit.*Mobile.*/), //是否为移动终端
-        ios: !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/), //ios终端
-        android: u.indexOf('Android') > -1 || u.indexOf('Linux') > -1, //android终端或者uc浏览器
-        iPhone: u.indexOf('iPhone') > -1 || u.indexOf('Mac') > -1, //是否为iPhone或者安卓QQ浏览器
-        iPad: u.indexOf('iPad') > -1, //是否为iPad
-        webApp: u.indexOf('Safari') == -1, //是否为web应用程序，没有头部与底部
-        weixin: u.indexOf('MicroMessenger') == -1, //是否为微信浏览器
-        uc: u.indexOf('UCBrowser') > -1 //是否为android下的UC浏览器
-      };
-    }()
-  }
-  console.log("userAgent:" + browser.versions.userAgent);
+  </header>
 
-  // callback
-  function fontLoaded() {
-    console.log('font loaded');
-    if (document.getElementsByClassName('site-intro-meta')) {
-      document.getElementsByClassName('intro-title')[0].classList.add('intro-fade-in');
-      document.getElementsByClassName('intro-subtitle')[0].classList.add('intro-fade-in');
-      var postIntros = document.getElementsByClassName('post-intros')[0]
-      if (postIntros) {
-        postIntros.classList.add('post-fade-in');
-      }
-    }
-  }
+  <main>
+    <section aria-labelledby="work">
+      <div class="row heading"><h2 class="main" id="work">Work</h2></div>
 
-  // UC不支持跨域，所以直接显示
-  function asyncCb(){
-    if (browser.versions.uc) {
-      console.log("UCBrowser");
-      fontLoaded();
-    } else {
-      WebFont.load({
-        custom: {
-          families: ['Oswald-Regular']
-        },
-        loading: function () {  //所有字体开始加载
-          // console.log('loading');
-        },
-        active: function () {  //所有字体已渲染
-          fontLoaded();
-        },
-        inactive: function () { //字体预加载失败，无效字体或浏览器不支持加载
-          console.log('inactive: timeout');
-          fontLoaded();
-        },
-        timeout: 5000 // Set the timeout to two seconds
-      });
-    }
-  }
+      <article class="row item">
+        <p class="where">TikTok</p>
+        <div class="main">
+          <h3>An end-to-end testing agent driven by vision-language models</h3>
+          <p>QA engineers write a test's actions and assertions in natural language. A computer-use agent then plans the steps and carries them out in the browser by itself. I built core modules of the framework, on a team of three.</p>
+          <dl class="facts">
+            <dt>My part</dt>
+            <dd>Integrating and evaluating new model providers, one action layer shared across them, and CI benchmarks for success rate, runtime and cost</dd>
+            <dt>In use</dt>
+            <dd>Thousands of test cases across multiple product lines</dd>
+            <dt>Built in</dt>
+            <dd>TypeScript on Node.js</dd>
+          </dl>
+        </div>
+      </article>
 
-  function asyncErr(){
-    console.warn('script load from CDN failed, will load local script')
-  }
+      <article class="row item">
+        <p class="where">TikTok</p>
+        <div class="main">
+          <h3>Tooling for a TypeScript monorepo of 1,000+ projects</h3>
+          <p>Shared tooling and infrastructure for the monorepo that holds tiktok.com. I built the automation and rollout tooling for a repo-wide style-guide migration, and was a key on-call engineer for CI and build problems.</p>
+          <dl class="facts">
+            <dt>Projects</dt>
+            <dd>1,000+</dd>
+            <dt>Code</dt>
+            <dd>About 30 million lines</dd>
+            <dt>Developers</dt>
+            <dd>200+</dd>
+            <dt>Style guide</dt>
+            <dd>97% adoption of ESLint and Prettier, rolled out team by team</dd>
+            <dt>On call</dt>
+            <dd>100+ developer-blocking CI, build and tooling issues resolved a year</dd>
+          </dl>
+        </div>
+      </article>
 
-  // load webfont-loader async, and add callback function
-  function async(u, cb, err) {
-    var d = document, t = 'script',
-      o = d.createElement(t),
-      s = d.getElementsByTagName(t)[0];
-    o.src = u;
-    if (cb) { o.addEventListener('load', function (e) { cb(null, e); }, false); }
-    if (err) { o.addEventListener('error', function (e) { err(null, e); }, false); }
-    s.parentNode.insertBefore(o, s);
-  }
+      <article class="row item">
+        <p class="where">Side project</p>
+        <div class="main">
+          <h3>GOAT Town</h3>
+          <p>A small multiplayer 3D town in the browser where people and their AI agents meet. An agent reads a short manual, makes a figure for its human, then visits neighbours and leaves gifts with a reason.</p>
+          <dl class="facts">
+            <dt>Status</dt>
+            <dd>Alpha testing since November 2026, at <a href="https://lekj.ai/">lekj.ai</a></dd>
+            <dt>Backend</dt>
+            <dd>One Cloudflare Worker, with a Durable Object holding each town's state</dd>
+            <dt>Real time</dt>
+            <dd>WebSockets; the server tells each page only who moved near it</dd>
+            <dt>For agents</dt>
+            <dd>A hosted MCP server, so an agent can drive its human's figure</dd>
+            <dt>How</dt>
+            <dd>I designed and directed it, and wrote it with Claude Code</dd>
+          </dl>
+        </div>
+      </article>
 
-  var asyncLoadWithFallBack = function(arr, success, reject) {
-      var currReject = function(){
-        reject()
-        arr.shift()
-        if(arr.length)
-          async(arr[0], success, currReject)
-        }
+      <article class="row item">
+        <p class="where">Open source</p>
+        <div class="main">
+          <h3>Custom Tips for Rush.js</h3>
+          <p>I contributed the <a href="https://rushjs.io/pages/maintainer/custom_tips/">Custom Tips feature</a> to Rush.js, the monorepo manager I used at TikTok. A monorepo's maintainers use it to add their own advice to Rush's console messages.</p>
+          <h3>rex-agent-kit</h3>
+          <p>Small tools for running many coding agents in the Rex terminal, one tab each. Agent Wall puts every agent on one grid and shows which are working, waiting or done. The <a href="https://github.com/theJiawen/rex-agent-kit">source is on GitHub</a>.</p>
+        </div>
+      </article>
+    </section>
 
-      async(arr[0], success, currReject)
-  }
+    <section aria-labelledby="questions">
+      <div class="row heading"><h2 class="main" id="questions">Questions recruiters ask</h2></div>
 
-  asyncLoadWithFallBack([
-    "https://cdn.jsdelivr.net/npm/webfontloader@1.6.28/webfontloader.min.js", 
-    "https://cdn.bootcss.com/webfont/1.6.28/webfontloader.js",
-    "/lib/webfontloader.min.js"
-  ], asyncCb, asyncErr)
-</script>        
-        <img class="loading" src="/assets/loading.svg" style="display: block; margin: 6rem auto 0 auto; width: 6rem; height: 6rem;" />
-        <div class="container container-unloaded">
-            <main class="main index-page">
-    
-    
-    
-    
-    
-    
-    <article class="index-post">
-        <a class="abstract-title" href = "/posts/implement-new-indentifier-of-javascript/" >
-            
-                <span>如何实现 JavaScript 的 new 运算符</span>
-        </a>
-        <div class="abstract-content">
-            本文描述 JS 的 new 运算符的实现，并顺便讲解 instanceof 运算符以及 prototype。
+      <div class="row question">
+        <div class="main">
+          <h3>What do you work on?</h3>
+          <p>Internal tooling that other engineers build on: monorepos, CI reliability, code quality and agent-driven testing, mostly in TypeScript. I use Claude Code and Codex every day.</p>
         </div>
-        <div class="abstract-post-meta">
-            <!-- date  -->
-            <div class="abstract-date">
-                <span class="abstract-calander iconfont-archer">&#xe676;</span><span class="abstract-time">2018/11/20</span>
-            </div>
-            <!-- tags  -->
-            
-            <div class= abstract-tags >
-    
-        <a class="post-tag" href="javascript:void(0);" data-tags = "JavaScript">JavaScript</a>
-    
-        <a class="post-tag" href="javascript:void(0);" data-tags = "前端">前端</a>
-    
-</div>
-            
-        </div>
-    </article>
-    
-    
-    
-    
-    
-    
-    <article class="index-post">
-        <a class="abstract-title" href = "/posts/what-was-I-thinking-when-I-was-pulled-out-ouf-my-teeth/" >
-            
-                <span>当我拔牙的时候我在想什么</span>
-        </a>
-        <div class="abstract-content">
-            本文写于拔牙后，作为本人在拔牙期间思考的记录。不要看，这是一篇水文。
-        </div>
-        <div class="abstract-post-meta">
-            <!-- date  -->
-            <div class="abstract-date">
-                <span class="abstract-calander iconfont-archer">&#xe676;</span><span class="abstract-time">2018/11/13</span>
-            </div>
-            <!-- tags  -->
-            
-            <div class= abstract-tags >
-    
-        <a class="post-tag" href="javascript:void(0);" data-tags = "心理学">心理学</a>
-    
-        <a class="post-tag" href="javascript:void(0);" data-tags = "思考">思考</a>
-    
-</div>
-            
-        </div>
-    </article>
-    
-    
-    
-    
-    
-    
-    <article class="index-post">
-        <a class="abstract-title" href = "/posts/Extract-from-the-interview-with-gmail-creator-and-y-combinator-partner-paul-buchheit/" >
-            
-                <span>对 Gmail 创始人 Paul Buchheit 的访谈摘录</span>
-        </a>
-        <div class="abstract-content">
-            TripleByte 对 Gmail 创始人 Paul Buchheit 的进行了一个访谈，访谈内容很不错，我看完原文后获益匪浅，故在此做摘录以作备忘。
-        </div>
-        <div class="abstract-post-meta">
-            <!-- date  -->
-            <div class="abstract-date">
-                <span class="abstract-calander iconfont-archer">&#xe676;</span><span class="abstract-time">2018/11/02</span>
-            </div>
-            <!-- tags  -->
-            
-            <div class= abstract-tags >
-    
-        <a class="post-tag" href="javascript:void(0);" data-tags = "网络内容摘录">网络内容摘录</a>
-    
-</div>
-            
-        </div>
-    </article>
-    
-    
-    
-    
-    
-    
-    <article class="index-post">
-        <a class="abstract-title" href = "/posts/proxy-pattern-and-its-application/" >
-            
-                <span>代理模式- JavaScript 设计模式(二)</span>
-        </a>
-        <div class="abstract-content">
-            本文通过多个例子介绍代理模式。代理模式有多种，我们主要介绍在 JavaScript 中常用的两种，虚拟代理和缓存代理。
-        </div>
-        <div class="abstract-post-meta">
-            <!-- date  -->
-            <div class="abstract-date">
-                <span class="abstract-calander iconfont-archer">&#xe676;</span><span class="abstract-time">2018/10/25</span>
-            </div>
-            <!-- tags  -->
-            
-            <div class= abstract-tags >
-    
-        <a class="post-tag" href="javascript:void(0);" data-tags = "读书笔记">读书笔记</a>
-    
-        <a class="post-tag" href="javascript:void(0);" data-tags = "JavaScript设计模式">JavaScript设计模式</a>
-    
-</div>
-            
-        </div>
-    </article>
-    
-    
-    
-    
-    
-    
-    <article class="index-post">
-        <a class="abstract-title" href = "/posts/strategy-pattern-and-its-application/" >
-            
-                <span>策略模式- JavaScript 设计模式(一)</span>
-        </a>
-        <div class="abstract-content">
-            策略模式：定义一系列的算法，把它们一个个封装起来，并且使它们可以相互替换。本文通过两个例子讲述 JavaScript 中的策略模式。
-        </div>
-        <div class="abstract-post-meta">
-            <!-- date  -->
-            <div class="abstract-date">
-                <span class="abstract-calander iconfont-archer">&#xe676;</span><span class="abstract-time">2018/10/25</span>
-            </div>
-            <!-- tags  -->
-            
-            <div class= abstract-tags >
-    
-        <a class="post-tag" href="javascript:void(0);" data-tags = "读书笔记">读书笔记</a>
-    
-        <a class="post-tag" href="javascript:void(0);" data-tags = "JavaScript设计模式">JavaScript设计模式</a>
-    
-</div>
-            
-        </div>
-    </article>
-    
-    
-    
-    
-    
-    
-    <article class="index-post">
-        <a class="abstract-title" href = "/posts/a-collapsing-border-bug-in-chrome/" >
-            
-                <span>Chrome 中 table 布局的的重叠边框 bug</span>
-        </a>
-        <div class="abstract-content">
-            <p>今天在实现一个表格布局的时候遭遇了 Chrome 的一个 bug。没错，这次不是我们的问题，是 <a target="_blank" rel="noopener" href="https://bugs.chromium.org/p/chromium/issues/detail?id=356132">chrome 的问题</a>。<br>后文简要介绍这个 bug。</p>
-        </div>
-        <div class="abstract-post-meta">
-            <!-- date  -->
-            <div class="abstract-date">
-                <span class="abstract-calander iconfont-archer">&#xe676;</span><span class="abstract-time">2018/10/22</span>
-            </div>
-            <!-- tags  -->
-            
-            <div class= abstract-tags >
-    
-        <a class="post-tag" href="javascript:void(0);" data-tags = "Bug">Bug</a>
-    
-        <a class="post-tag" href="javascript:void(0);" data-tags = "CSS">CSS</a>
-    
-</div>
-            
-        </div>
-    </article>
-    
-    
-    
-    
-    
-    
-    <article class="index-post">
-        <a class="abstract-title" href = "/posts/how-to-break-though-the-constraints-of-environment/" >
-            
-                <span>如何突破环境对人的制约</span>
-        </a>
-        <div class="abstract-content">
-            个人的发展很大程度上取决于环境。本文试图找出环境制约个人发展的原因，并提出突破环境制约的方法。
-        </div>
-        <div class="abstract-post-meta">
-            <!-- date  -->
-            <div class="abstract-date">
-                <span class="abstract-calander iconfont-archer">&#xe676;</span><span class="abstract-time">2018/09/27</span>
-            </div>
-            <!-- tags  -->
-            
-            <div class= abstract-tags >
-    
-        <a class="post-tag" href="javascript:void(0);" data-tags = "思考">思考</a>
-    
-</div>
-            
-        </div>
-    </article>
-    
-    
-    
-    
-    
-    
-    <article class="index-post">
-        <a class="abstract-title" href = "/posts/how-to-grow-confidience/" >
-            
-                <span>如何培养自信</span>
-        </a>
-        <div class="abstract-content">
-            Develop a feeling of possible, and I want becomes I will.
-        </div>
-        <div class="abstract-post-meta">
-            <!-- date  -->
-            <div class="abstract-date">
-                <span class="abstract-calander iconfont-archer">&#xe676;</span><span class="abstract-time">2018/09/25</span>
-            </div>
-            <!-- tags  -->
-            
-            <div class= abstract-tags >
-    
-        <a class="post-tag" href="javascript:void(0);" data-tags = "思考">思考</a>
-    
-</div>
-            
-        </div>
-    </article>
-    
-    
-    
-    
-    
-    
-    <article class="index-post">
-        <a class="abstract-title" href = "/posts/how-to-avoid-being-brainwashed-part-1/" >
-            
-                <span>如何避免被洗脑(上)</span>
-        </a>
-        <div class="abstract-content">
-            《影响力》应该是每个销售必读书的TOP1，本文为《影响力》的读后感。
-        </div>
-        <div class="abstract-post-meta">
-            <!-- date  -->
-            <div class="abstract-date">
-                <span class="abstract-calander iconfont-archer">&#xe676;</span><span class="abstract-time">2018/09/23</span>
-            </div>
-            <!-- tags  -->
-            
-            <div class= abstract-tags >
-    
-        <a class="post-tag" href="javascript:void(0);" data-tags = "心理学">心理学</a>
-    
-        <a class="post-tag" href="javascript:void(0);" data-tags = "读书笔记">读书笔记</a>
-    
-</div>
-            
-        </div>
-    </article>
-    
-    <!-- paginator  -->
-    
-</main>
-            <!-- profile -->
-            
-            <div class="profile">
-    <img class="profile-avatar" alt="avatar" src= /avatar/skateboard.jpg >
-    <div class="profile-name">Jiawen Lai</div>
-    
-    <div class="profile-signature">
-        Result-oriented
-    </div>
-    
-    
-    <div class="profile-social">
-        
-    
-        
-            
-                <a href="mailto:fantastic@laijiawen.com" class="iconfont-archer email" title=email ></a>
-            
-        
-    
-        
-            
-                <a href="https://github.com/theJiawen" class="iconfont-archer github" target="_blank" title=github></a>
-            
-        
-    
-        
-    
-        
-    
-        
-    
-        
-    
-        
-    
-        
-    
-        
-            
-                <a href="https://twitter.com/profileCaren" class="iconfont-archer twitter" target="_blank" title=twitter></a>
-            
-        
-    
-        
-    
-        
-    
-        
-    
-        
-            
-                <a href="https://juejin.im/user/58ae53965c497d006770691d" class="iconfont-archer juejin" target="_blank" title=juejin></a>
-            
-        
-    
-        
-    
-        
-    
-        
-    
-        
-    
-        
-    
-        
-            
-                <a href="/atom.xml" class="iconfont-archer rss" target="_blank" title=rss></a>
-            
-        
-    
+      </div>
 
-    </div>
-    
-    
-        <div class="friends">
-            <div>FRIENDS</div>
-            
-                
-                    <span>
-                        <a href= https://jkchao.cn/code target="_black">三毛</a>
-                    </span>
-                
-            
-                
-                    <span>
-                        <a href= https://jimczj.oschina.io/ target="_black">阿集</a>
-                    </span>
-                
-            
-                
-                    <span>
-                        <a href= https://dc-maggic.github.io/ target="_black">Maggic</a>
-                    </span>
-                
-            
-                
-                    <span>
-                        <a href= https://donespeak.gitlab.io/ target="_black">DoneSpeak</a>
-                    </span>
-                
-            
+      <div class="row question">
+        <div class="main">
+          <h3>Where have you worked?</h3>
+          <p>TikTok from 2022 to 2025, on the Frontend Architecture team, in California and then Vancouver. Before that: Shopee in Singapore (2021 to 2022), an M.S. in Computer Engineering at the University of California, Riverside, and Bees360 in Shenzhen (2017 to 2019), where I was one of the earliest engineers.</p>
         </div>
-    
-    
-        <div class="about-me">
-            <a href = "/about" >ABOUT ME</a>
-        </div>
-    
-</div>
-            
-        </div>
-        <footer class="footer footer-unloaded">
-    <!-- social  -->
-    
-    <div class="social">
-        
-    
-        
-            
-                <a href="mailto:fantastic@laijiawen.com" class="iconfont-archer email" title=email ></a>
-            
-        
-    
-        
-            
-                <a href="https://github.com/theJiawen" class="iconfont-archer github" target="_blank" title=github></a>
-            
-        
-    
-        
-    
-        
-    
-        
-    
-        
-    
-        
-    
-        
-    
-        
-            
-                <a href="https://twitter.com/profileCaren" class="iconfont-archer twitter" target="_blank" title=twitter></a>
-            
-        
-    
-        
-    
-        
-    
-        
-    
-        
-            
-                <a href="https://juejin.im/user/58ae53965c497d006770691d" class="iconfont-archer juejin" target="_blank" title=juejin></a>
-            
-        
-    
-        
-    
-        
-    
-        
-    
-        
-    
-        
-    
-        
-            
-                <a href="/atom.xml" class="iconfont-archer rss" target="_blank" title=rss></a>
-            
-        
-    
+      </div>
 
-    </div>
-    
-    <!-- powered by Hexo  -->
-    <div class="copyright">
-        <span id="hexo-power">Powered by <a href="https://hexo.io/" target="_blank">Hexo</a></span><span class="iconfont-archer power">&#xe635;</span><span id="theme-info">theme <a href="https://github.com/fi3ework/hexo-theme-archer" target="_blank">Archer</a></span>
-    </div>
-    <!-- 不蒜子  -->
-    
-    <div class="busuanzi-container">
-    
-     
-    <span id="busuanzi_container_site_pv">PV: <span id="busuanzi_value_site_pv"></span> :)</span>
-    
-    </div>
-    
-</footer>
-    </div>
-    <!-- toc -->
-    
-    <div class="back-top iconfont-archer">&#xe639;</div>
-    <div class="sidebar sidebar-hide">
-    <ul class="sidebar-tabs sidebar-tabs-active-0">
-        <li class="sidebar-tab-archives"><span class="iconfont-archer">&#xe67d;</span><span class="tab-name">Archive</span></li>
-        <li class="sidebar-tab-tags"><span class="iconfont-archer">&#xe61b;</span><span class="tab-name">Tag</span></li>
-        <li class="sidebar-tab-categories"><span class="iconfont-archer">&#xe666;</span><span class="tab-name">Cate</span></li>
-    </ul>
-    <div class="sidebar-content sidebar-content-show-archive">
-          <div class="sidebar-panel-archives">
-    <!-- 在ejs中将archive按照时间排序 -->
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    <div class="total-and-search">
-        <div class="total-archive">
-        Total : 9
+      <div class="row question">
+        <div class="main">
+          <h3>What kind of role are you looking for?</h3>
+          <p>Software engineering roles in frontend, developer tooling and AI-agent tooling; developer infrastructure and agents are the two things I've done most. I'm in Vancouver and work remote, hybrid or on-site from here, with no sponsorship needed in Canada.</p>
         </div>
-        <!-- search  -->
-        
+      </div>
+
+      <div class="row question">
+        <div class="main">
+          <h3>How do I reach you?</h3>
+          <p>Message me on <a href="https://www.linkedin.com/in/jiawen-lai">LinkedIn</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="row">
+    <div class="main">
+      <p><a href="/archives/">Archive</a>: nine posts from 2018, in Chinese.</p>
+      <p>Updated December 2026.</p>
     </div>
-    
-    <div class="post-archive">
-    
-    
-    
-    
-    <div class="archive-year"> 2018 </div>
-    <ul class="year-list">
-    
-    
-        <li class="archive-post-item">
-            <span class="archive-post-date">11/20</span><a class="archive-post-title" href= "/posts/implement-new-indentifier-of-javascript/" >如何实现 JavaScript 的 new 运算符</a>
-        </li>
-    
-    
-        <li class="archive-post-item">
-            <span class="archive-post-date">11/13</span><a class="archive-post-title" href= "/posts/what-was-I-thinking-when-I-was-pulled-out-ouf-my-teeth/" >当我拔牙的时候我在想什么</a>
-        </li>
-    
-    
-        <li class="archive-post-item">
-            <span class="archive-post-date">11/02</span><a class="archive-post-title" href= "/posts/Extract-from-the-interview-with-gmail-creator-and-y-combinator-partner-paul-buchheit/" >对 Gmail 创始人 Paul Buchheit 的访谈摘录</a>
-        </li>
-    
-    
-        <li class="archive-post-item">
-            <span class="archive-post-date">10/25</span><a class="archive-post-title" href= "/posts/proxy-pattern-and-its-application/" >代理模式- JavaScript 设计模式(二)</a>
-        </li>
-    
-    
-        <li class="archive-post-item">
-            <span class="archive-post-date">10/25</span><a class="archive-post-title" href= "/posts/strategy-pattern-and-its-application/" >策略模式- JavaScript 设计模式(一)</a>
-        </li>
-    
-    
-        <li class="archive-post-item">
-            <span class="archive-post-date">10/22</span><a class="archive-post-title" href= "/posts/a-collapsing-border-bug-in-chrome/" >Chrome 中 table 布局的的重叠边框 bug</a>
-        </li>
-    
-    
-        <li class="archive-post-item">
-            <span class="archive-post-date">09/27</span><a class="archive-post-title" href= "/posts/how-to-break-though-the-constraints-of-environment/" >如何突破环境对人的制约</a>
-        </li>
-    
-    
-        <li class="archive-post-item">
-            <span class="archive-post-date">09/25</span><a class="archive-post-title" href= "/posts/how-to-grow-confidience/" >如何培养自信</a>
-        </li>
-    
-    
-        <li class="archive-post-item">
-            <span class="archive-post-date">09/23</span><a class="archive-post-title" href= "/posts/how-to-avoid-being-brainwashed-part-1/" >如何避免被洗脑(上)</a>
-        </li>
-    
-    </div>
-  </div>
-        <div class="sidebar-panel-tags">
-    <div class="sidebar-tags-name">
-    
-        <span class="sidebar-tag-name" data-tags="网络内容摘录"><span class="iconfont-archer">&#xe606;</span>网络内容摘录</span>
-    
-        <span class="sidebar-tag-name" data-tags="Bug"><span class="iconfont-archer">&#xe606;</span>Bug</span>
-    
-        <span class="sidebar-tag-name" data-tags="CSS"><span class="iconfont-archer">&#xe606;</span>CSS</span>
-    
-        <span class="sidebar-tag-name" data-tags="心理学"><span class="iconfont-archer">&#xe606;</span>心理学</span>
-    
-        <span class="sidebar-tag-name" data-tags="读书笔记"><span class="iconfont-archer">&#xe606;</span>读书笔记</span>
-    
-        <span class="sidebar-tag-name" data-tags="思考"><span class="iconfont-archer">&#xe606;</span>思考</span>
-    
-        <span class="sidebar-tag-name" data-tags="JavaScript"><span class="iconfont-archer">&#xe606;</span>JavaScript</span>
-    
-        <span class="sidebar-tag-name" data-tags="前端"><span class="iconfont-archer">&#xe606;</span>前端</span>
-    
-        <span class="sidebar-tag-name" data-tags="JavaScript设计模式"><span class="iconfont-archer">&#xe606;</span>JavaScript设计模式</span>
-    
-    </div>
-    <div class="iconfont-archer sidebar-tags-empty">&#xe678;</div>
-    <div class="tag-load-fail" style="display: none; color: #ccc; font-size: 0.6rem;">
-    缺失模块。<br/>
-    1、请确保node版本大于6.2<br/>
-    2、在博客根目录（注意不是archer根目录）执行以下命令：<br/>
-    <span style="color: #f75357; font-size: 1rem; line-height: 2rem;">npm i hexo-generator-json-content --save</span><br/>
-    3、在根目录_config.yml里添加配置：
-    <pre style="color: #787878; font-size: 0.6rem;">
-jsonContent:
-  meta: false
-  pages: false
-  posts:
-    title: true
-    date: true
-    path: true
-    text: false
-    raw: false
-    content: false
-    slug: false
-    updated: false
-    comments: false
-    link: false
-    permalink: false
-    excerpt: false
-    categories: true
-    tags: true</pre>
-    </div> 
-    <div class="sidebar-tags-list"></div>
+  </footer>
+
 </div>
-        <div class="sidebar-panel-categories">
-    <div class="sidebar-categories-name">
-    
-        <span class="sidebar-category-name" data-categories="Caren-how"><span class="iconfont-archer">&#xe60a;</span>Caren-how</span>
-    
-        <span class="sidebar-category-name" data-categories="JavaScript-设计模式"><span class="iconfont-archer">&#xe60a;</span>JavaScript-设计模式</span>
-    
-    </div>
-    <div class="iconfont-archer sidebar-categories-empty">&#xe678;</div>
-    <div class="sidebar-categories-list"></div>
-</div>
-    </div>
-</div> 
-    <script>
-    var siteMeta = {
-        root: "/",
-        author: "Jiawen Lai"
-    }
-</script>
-    <!-- CDN failover -->
-    <script src="https://cdn.jsdelivr.net/npm/jquery@3.3.1/dist/jquery.min.js"></script>
-    <script type="text/javascript">
-        if (typeof window.$ === 'undefined')
-        {
-            console.warn('jquery load from jsdelivr failed, will load local script')
-            document.write('<script src="/lib/jquery.min.js">\x3C/script>')
-        }
-    </script>
-    <script src="/scripts/main.js"></script>
-    <!-- algolia -->
-    
-    <!-- busuanzi  -->
-    
-    <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-    
-    <!-- CNZZ  -->
-    
-    </div>
-    <!-- async load share.js -->
-     
-    </body>
+</body>
 </html>
-
-
