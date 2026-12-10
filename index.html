@@ -76,6 +76,7 @@
   --faint: #5b6472;
   --rule: #1d222a;
   --link: #a9c6ff;
+  --lit: #141922;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--bg); }
@@ -86,238 +87,336 @@ body {
   font: 400 1.0625rem/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-h1, h2, h3, p, dl, dd, figure { margin: 0; }
+h1, h2, p, ol, ul { margin: 0; padding: 0; }
 a { color: var(--link); text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.22em; }
 a:hover { text-decoration-thickness: 0.12em; }
-a:focus-visible, summary:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }
 .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.8125rem; letter-spacing: 0.01em; color: var(--faint); }
 
-.hero {
-  min-height: min(100svh, 56rem);
+.wrap {
   max-width: 72rem;
   margin: 0 auto;
-  padding: 1.75rem 1.5rem 2.5rem;
+  padding: 0 1.5rem;
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  grid-template-rows: auto 1fr;
-  column-gap: 3rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  column-gap: 4rem;
 }
-.top { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.side { position: relative; }
+.face { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+.face canvas { display: block; width: 100%; aspect-ratio: 5 / 6; max-height: 82svh; object-fit: contain; touch-action: pan-y; cursor: pointer; }
+.face .mono { margin-top: 0.5rem; min-height: 1.3em; transition: opacity 0.2s ease-out; }
+
+.top { padding-top: 1.75rem; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
 .top h1 { font-size: 1rem; font-weight: 500; white-space: nowrap; }
 .top h1 span { margin-left: 0.5em; color: var(--muted); font-weight: 400; }
-.top nav { display: flex; gap: 1.4rem; }
-.top nav a { color: var(--muted); text-decoration: none; padding: 0.3rem 0; }
-.top nav a:hover { color: var(--ink); }
-.say { align-self: center; padding-bottom: 2rem; }
-.statement {
-  font-size: clamp(2.1rem, 1.2rem + 3.2vw, 3.6rem);
-  line-height: 1.08;
+.hello { padding: clamp(5rem, 22vh, 12rem) 0 clamp(4rem, 16vh, 9rem); }
+.hello p:first-child {
+  font-size: clamp(2.2rem, 1.3rem + 3vw, 3.7rem);
+  line-height: 1.06;
   font-weight: 500;
   letter-spacing: -0.03em;
   text-wrap: balance;
 }
-.intro { margin-top: 1.6rem; max-width: 30rem; color: var(--muted); font-size: 1.125rem; line-height: 1.55; }
-.intro b { color: var(--ink); font-weight: 400; }
-.face { align-self: center; position: relative; }
-.face canvas { display: block; width: 100%; aspect-ratio: 5 / 6; touch-action: pan-y; cursor: crosshair; }
-.face .mono { position: absolute; left: 0; bottom: -0.25rem; }
+.hello p + p { margin-top: 1.4rem; color: var(--muted); font-size: 1.125rem; max-width: 30rem; }
 
-.page { max-width: 44rem; margin: 0 auto; padding: 0 1.5rem 4rem; }
-section { margin-top: clamp(3rem, 8vw, 5rem); }
-h2 { padding-top: 1rem; border-top: 1px solid var(--rule); }
-h2.mono { font-weight: 400; }
-h3 { font-size: 1.375rem; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em; }
-.now figure { margin-top: 1.5rem; }
-.now img { display: block; width: 100%; height: auto; border-radius: 6px; background: var(--rule); }
-.now h3 { margin-top: 1.25rem; }
-.now p { margin-top: 0.6rem; color: var(--muted); }
-.now p b { color: var(--ink); font-weight: 400; }
-
-.ways { margin-top: 0.75rem; }
-details { border-bottom: 1px solid var(--rule); }
-summary {
-  list-style: none;
-  cursor: pointer;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 1rem;
-  padding: 1.1rem 0;
+.things { list-style: none; }
+.thing {
+  display: block;
+  margin: 0 -1rem;
+  padding: 1.4rem 1rem;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.15s ease-out;
 }
-summary::-webkit-details-marker { display: none; }
-summary strong { font-weight: 500; font-size: 1.125rem; letter-spacing: -0.01em; }
-summary span { display: block; color: var(--muted); margin-top: 0.15rem; }
-summary::after { content: "+"; color: var(--faint); font-size: 1.25rem; line-height: 1.4; transition: transform 0.2s ease-out; }
-details[open] summary::after { transform: rotate(45deg); }
-details p { padding: 0 2rem 1.25rem 0; color: var(--muted); }
+.thing.on, .thing:hover { background: var(--lit); }
+.thing .k { display: block; }
+.thing strong { display: block; font-size: 1.625rem; line-height: 1.2; font-weight: 500; letter-spacing: -0.02em; }
+.thing p { margin-top: 0.4rem; color: var(--muted); max-width: 32rem; }
+.thing .go { margin-top: 0.6rem; display: inline-block; color: var(--link); }
+.thing:hover .go { text-decoration: underline; text-underline-offset: 0.22em; }
 
-.record { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0.5rem 1.25rem; margin-top: 1.25rem; }
-.record dt { color: var(--faint); font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.875rem; padding-top: 0.15rem; }
-.record dd { color: var(--muted); }
-.record dd b { color: var(--ink); font-weight: 400; }
+.posts { margin-top: 0.75rem; list-style: none; }
+.posts li { display: grid; grid-template-columns: 6.25rem minmax(0, 1fr); gap: 1rem; padding: 0.45rem 0; }
+.posts li .mono { padding-top: 0.2rem; }
+.posts a { color: var(--ink); text-decoration: none; }
+.posts a:hover { color: var(--link); text-decoration: underline; text-underline-offset: 0.22em; }
 
-footer { margin-top: clamp(3rem, 8vw, 5rem); padding-top: 1rem; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
-footer .mono { width: 100%; margin-top: 0.75rem; }
+.day { margin: clamp(4rem, 12vh, 7rem) 0 0; padding-top: 1.25rem; border-top: 1px solid var(--rule); color: var(--muted); max-width: 34rem; }
+.day b { color: var(--ink); font-weight: 400; }
+footer { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 1.25rem 0 0; padding-bottom: 4rem; }
 
 @media (max-width: 50rem) {
-  .hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; min-height: 0; padding-bottom: 0; }
-  .face { grid-row: 2; width: min(100%, 22rem); justify-self: center; margin-top: 1.5rem; }
-  .face .mono { position: static; text-align: center; margin-top: 0.25rem; }
-  .say { padding: 2rem 0 0; }
-  .top nav { gap: 1rem; }
-}
-@media (max-width: 26rem) {
-  .top nav .mail { display: none; }
+  .wrap { grid-template-columns: minmax(0, 1fr); }
+  .side { order: -1; position: sticky; top: 0; z-index: 2; background: var(--bg); margin: 0 -1.5rem; padding: 0 1.5rem 0.25rem; }
+  .face { position: static; height: auto; align-items: center; }
+  .face canvas { width: auto; height: 38svh; max-height: none; }
+  .face .mono { text-align: center; }
+  .top { padding-top: 0.75rem; }
+  .hello { padding: 2.5rem 0 3rem; }
 }
 @media (max-width: 30rem) {
-  .record { grid-template-columns: 5.25rem minmax(0, 1fr); column-gap: 1rem; }
-  details p { padding-right: 0; }
+  .posts li { grid-template-columns: 5.25rem minmax(0, 1fr); gap: 0.75rem; }
 }
-@media (prefers-reduced-motion: reduce) { summary::after { transition: none; } }
-@media print {
-  :root { --bg: #fff; --ink: #000; --muted: #333; --faint: #555; --rule: #bbb; --link: #000; }
-  .face { display: none; }
-  .hero { min-height: 0; grid-template-columns: 1fr; }
-  details p { display: block; }
-}
+@media (prefers-reduced-motion: reduce) { .thing, .face .mono { transition: none; } }
 </style>
 </head>
 <body>
-<header class="hero">
-  <div class="top">
-    <h1>Jiawen Lai <span lang="zh-Hans">赖嘉文</span></h1>
-    <nav aria-label="Elsewhere">
-      <a rel="me" href="https://github.com/theJiawen">GitHub</a>
-      <a rel="me" href="https://www.linkedin.com/in/jiawen-lai">LinkedIn</a>
-      <a class="mail" href="mailto:fantastic@laijiawen.com">Email</a>
-    </nav>
+<div class="wrap">
+  <div class="side">
+    <div class="face">
+      <canvas id="face" width="500" height="600" role="img" aria-label="A portrait of Jiawen drawn in points of light. The points turn into whatever you point at below, and scatter when you click."></canvas>
+      <p class="mono" id="say" aria-live="polite">4,200 points of me. Point at something.</p>
+    </div>
   </div>
-  <div class="say">
-    <p class="statement">I make tools for people who build software, and lately for the AI agents that build it with them.</p>
-    <p class="intro">Software engineer in Vancouver. <b>Three years on the tooling underneath TikTok's frontend.</b> Since October, building GOAT Town. Looking for my next team.</p>
-  </div>
-  <div class="face">
-    <canvas id="face" width="500" height="600" role="img" aria-label="A portrait of Jiawen drawn in points of light. The points scatter from the pointer and settle back."></canvas>
-    <p class="mono" id="face-note" aria-hidden="true">4,200 points of me</p>
-  </div>
-</header>
 
-<div class="page">
-  <main>
-    <section class="now" aria-labelledby="now">
-      <h2 id="now" class="mono">Now</h2>
-      <figure>
-        <img src="/img/goat-town.jpg" width="1200" height="630" loading="lazy" alt="GOAT Town on a snowy night: a figure on a snowboard in the street between lit houses, a decorated tree, string lights over a frozen pond.">
-      </figure>
-      <h3>GOAT Town</h3>
-      <p>A small multiplayer town in the browser, for people and their AI agents. You give your agent a link; it reads a short manual, makes a figure for you, then visits the neighbours and leaves gifts, each with a reason.</p>
-      <p><b>Underneath:</b> one Cloudflare Worker, a Durable Object per town, WebSockets for movement, and an MCP server so an agent can drive its human's figure. I designed and directed it, and wrote it with Claude Code. In alpha at <a href="https://lekj.ai/town/">lekj.ai</a>.</p>
-    </section>
+  <div class="main">
+    <header class="top">
+      <h1>Jiawen Lai <span lang="zh-Hans">赖嘉文</span></h1>
+      <nav aria-label="Elsewhere" class="mono"><a href="https://github.com/theJiawen" rel="me" style="color:var(--muted);text-decoration:none">GitHub</a></nav>
+    </header>
 
-    <section aria-labelledby="ways">
-      <h2 id="ways" class="mono">Three things I learned building tools at TikTok</h2>
-      <div class="ways">
-        <details>
-          <summary><div><strong>Do the first migrations yourself.</strong><span>One style guide across 1,000+ projects reached 97% adoption.</span></div></summary>
-          <p>We wanted one ESLint and Prettier style guide across the whole monorepo. Teams pushed back, because a migration cuts into a product schedule. So I migrated a few teams' projects myself first, to find what would break. Then I wrote scripts that did the rest a batch of teams at a time: set up the config, fix what could be fixed automatically, mark what couldn't, and open the merge request. My part was the tooling and the US teams' projects.</p>
-        </details>
-        <details>
-          <summary><div><strong>A check before every merge has to pass 99% of the time.</strong><span>Integration tests that replay recorded traffic, inside a ten-minute CI budget.</span></div></summary>
-          <p>The brief was smoke tests in CI. The cheap path was to rerun the end-to-end tests we already had, but they were flaky. With another engineer I built browser integration tests that replay recorded network traffic. Setting one up from the docs took half a day, so I wrote a command that does it in one step, and onboarded the first projects myself. One team with compliance risk grew theirs to hundreds of test cases.</p>
-        </details>
-        <details>
-          <summary><div><strong>An agent is only as good as the way you measure it.</strong><span>A computer-use test agent, and a benchmark every model had to pass first.</span></div></summary>
-          <p>QA engineers wrote a test's actions and assertions in natural language, and a computer-use agent driven by vision-language models did the clicking, across thousands of test cases. I built core modules of that framework on a team of three, and owned bringing in new model providers: each got an adapter into one shared set of actions, and each model ran the same CI benchmark (success rate, runtime, cost) before we switched to it.</p>
-        </details>
+    <main>
+      <div class="hello">
+        <p>Hi, I'm Jiawen. I build little worlds, write songs, and ride Whistler.</p>
+        <p>Those points are me. Point at anything below and I'll turn into it. Click me and I'll fall apart.</p>
       </div>
-    </section>
 
-    <section aria-labelledby="record">
-      <h2 id="record" class="mono">Before</h2>
-      <dl class="record">
-        <dt>2022–2025</dt><dd><b>TikTok.</b> Frontend Architecture team, California then Vancouver.</dd>
-        <dt>2021–2022</dt><dd><b>Shopee</b>, Singapore. Order-operations tools in React and TypeScript.</dd>
-        <dt>2019–2021</dt><dd><b>UC Riverside.</b> M.S. in Computer Engineering.</dd>
-        <dt>2017–2019</dt><dd><b>Bees360</b>, Shenzhen. One of the earliest engineers.</dd>
-        <dt>Open source</dt><dd>The <a href="https://rushjs.io/pages/maintainer/custom_tips/">Custom Tips feature</a> in Rush.js.</dd>
-        <dt>Off-screen</dt><dd>CASI Level 1 snowboard instructor, usually at Whistler.</dd>
-      </dl>
-    </section>
-  </main>
+      <ul class="things">
+        <li>
+          <a class="thing" data-shape="town" href="https://lekj.ai/town/">
+            <span class="mono k">Building now</span>
+            <strong>GOAT Town</strong>
+            <p>A snowy little town for people and their AI agents. Give your agent a link: it makes you a figure, visits the neighbours, and leaves them gifts, each with a reason.</p>
+            <span class="go">Walk in →</span>
+          </a>
+        </li>
+        <li>
+          <a class="thing" data-shape="song" href="https://distrokid.com/hyperfollow/jiawen/on-purpose">
+            <span class="mono k">A song I wrote</span>
+            <strong lang="zh-Hans">《刻意》 <span style="color:var(--muted);font-weight:400" lang="en">On Purpose</span></strong>
+            <p>Out on Spotify and Apple Music since October.</p>
+            <span class="go">Listen →</span>
+          </a>
+        </li>
+        <li>
+          <div class="thing" data-shape="ride" tabindex="0">
+            <span class="mono k">Winters</span>
+            <strong>Whistler</strong>
+            <p>CASI Level 1 snowboard instructor, still practising switch.</p>
+          </div>
+        </li>
+        <li>
+          <div class="thing" data-shape="write" tabindex="0">
+            <span class="mono k">Writing, 2018 · 中文</span>
+            <strong>Nine posts from my first year as an engineer</strong>
+            <ol class="posts" lang="zh-Hans">
+              <li><span class="mono">2018-11-20</span><a href="/posts/implement-new-indentifier-of-javascript/">如何实现 JavaScript 的 new 运算符</a></li>
+              <li><span class="mono">2018-11-13</span><a href="/posts/what-was-I-thinking-when-I-was-pulled-out-ouf-my-teeth/">当我拔牙的时候我在想什么</a></li>
+              <li><span class="mono">2018-11-02</span><a href="/posts/Extract-from-the-interview-with-gmail-creator-and-y-combinator-partner-paul-buchheit/">对 Gmail 创始人 Paul Buchheit 的访谈摘录</a></li>
+              <li><span class="mono">2018-10-25</span><a href="/posts/proxy-pattern-and-its-application/">代理模式：JavaScript 设计模式（二）</a></li>
+              <li><span class="mono">2018-10-25</span><a href="/posts/strategy-pattern-and-its-application/">策略模式：JavaScript 设计模式（一）</a></li>
+              <li><span class="mono">2018-10-22</span><a href="/posts/a-collapsing-border-bug-in-chrome/">Chrome 中 table 布局的重叠边框 bug</a></li>
+              <li><span class="mono">2018-09-27</span><a href="/posts/how-to-break-though-the-constraints-of-environment/">如何突破环境对人的制约</a></li>
+              <li><span class="mono">2018-09-25</span><a href="/posts/how-to-grow-confidience/">如何培养自信</a></li>
+              <li><span class="mono">2018-09-23</span><a href="/posts/how-to-avoid-being-brainwashed-part-1/">如何避免被洗脑（上）</a></li>
+            </ol>
+          </div>
+        </li>
+      </ul>
 
-  <footer>
-    <a href="mailto:fantastic@laijiawen.com">fantastic@laijiawen.com</a>
-    <a href="https://github.com/theJiawen">GitHub</a>
-    <a href="https://www.linkedin.com/in/jiawen-lai">LinkedIn</a>
-    <a href="/writing/" lang="zh-Hans">Writing, 2018 (中文)</a>
-    <p class="mono">Updated December 2026</p>
-  </footer>
+      <p class="day">By day I build tools for engineers: <b>three years on TikTok's frontend infrastructure</b>, and before that Shopee and Bees360. I'm looking for my next team.</p>
+      <footer>
+        <a href="mailto:fantastic@laijiawen.com">fantastic@laijiawen.com</a>
+        <a rel="me" href="https://www.linkedin.com/in/jiawen-lai">LinkedIn</a>
+        <a rel="me" href="https://github.com/theJiawen">GitHub</a>
+      </footer>
+    </main>
+  </div>
 </div>
 
 <script>
 (() => {
-  const cv = document.getElementById("face"), ctx = cv.getContext("2d");
+  const cv = document.getElementById("face"), ctx = cv.getContext("2d"), say = document.getElementById("say");
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let P = [], W = 0, H = 0, dpr = 1, ptr = { x: -1e4, y: -1e4, on: false }, tilt = { x: 0, y: 0 }, t0 = 0, raf = 0, seen = true;
   const BUCKETS = 10, cols = [];
   for (let b = 0; b < BUCKETS; b++) {
     const k = (b + 0.5) / BUCKETS;
-    const r = Math.round(70 + k * 170), g = Math.round(88 + k * 160), bl = Math.round(125 + k * 130);
-    cols.push(`rgba(${r},${g},${bl},${(0.3 + 0.7 * Math.pow(k, 0.7)).toFixed(2)})`);
+    cols.push(`rgba(${Math.round(70 + k * 170)},${Math.round(88 + k * 160)},${Math.round(125 + k * 130)},${(0.3 + 0.7 * Math.pow(k, 0.7)).toFixed(2)})`);
   }
+  const LINES = {
+    face: "4,200 points of me. Point at something.",
+    town: "Me, as a house in GOAT Town.",
+    song: "Me, as a song title.",
+    ride: "Me, as a mountain. Close enough.",
+    write: "Me, writing in 2018.",
+  };
+  let P = [], N = 0, W = 0, H = 0, ptr = { x: -1e4, y: -1e4, on: false }, tilt = { x: 0, y: 0 }, t0 = 0, raf = 0, seen = true, shape = "face";
+  const SH = {};
+
   function size() {
-    const r = cv.getBoundingClientRect();
-    dpr = Math.min(devicePixelRatio || 1, 2);
+    const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
     W = r.width; H = r.height;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
-  function build(a) {
-    for (let i = 0; i < a.length; i += 3) {
-      const hx = a[i] / 1000, hy = a[i + 1] / 1000, l = a[i + 2] / 99;
-      const ang = Math.random() * Math.PI * 2, far = 0.6 + Math.random() * 0.6;
-      P.push({ hx, hy, l, z: l - 0.5, b: Math.min(BUCKETS - 1, Math.floor(l * BUCKETS)),
-        x: still ? hx : 0.5 + Math.cos(ang) * far, y: still ? hy : 0.45 + Math.sin(ang) * far, vx: 0, vy: 0,
-        d: Math.hypot(hx - 0.5, hy - 0.4), ph: Math.random() * 6.28 });
+
+  // A shape is drawn on a small canvas in grays; its lit pixels become the points' new homes.
+  function sample(draw) {
+    const w = 250, h = 300, c = document.createElement("canvas");
+    c.width = w; c.height = h;
+    const g = c.getContext("2d", { willReadFrequently: true });
+    draw(g, w, h);
+    const d = g.getImageData(0, 0, w, h).data, cells = [];
+    for (let i = 0; i < w * h; i++) if (d[i * 4 + 3] > 40) cells.push(i);
+    const out = new Float32Array(N * 3);
+    for (let j = 0; j < N; j++) {
+      const i = cells[(Math.random() * cells.length) | 0];
+      out[j * 3] = ((i % w) + Math.random()) / w;
+      out[j * 3 + 1] = (((i / w) | 0) + Math.random()) / h;
+      out[j * 3 + 2] = d[i * 4] / 255;
     }
+    return out;
   }
+  const gray = v => `rgb(${v},${v},${v})`;
+  function shapes() {
+    SH.town = sample((g, w, h) => {
+      g.fillStyle = gray(90); g.fillRect(0, 238, w, 10);
+      const house = (x, y, hw, hh) => {
+        g.fillStyle = gray(110); g.fillRect(x, y, hw, hh);
+        g.fillStyle = gray(235); g.beginPath(); g.moveTo(x - 10, y); g.lineTo(x + hw / 2, y - hw * 0.5); g.lineTo(x + hw + 10, y); g.closePath(); g.fill();
+        g.fillStyle = gray(255);
+        for (let r = 0; r < 2; r++) for (let c = 0; c < 2; c++) g.fillRect(x + 10 + c * (hw / 2 - 2), y + 12 + r * 30, hw / 2 - 22, 18);
+      };
+      house(28, 160, 82, 78); house(138, 128, 92, 110);
+      g.fillStyle = gray(200); g.beginPath(); g.arc(122, 200, 7, 0, 7); g.fill(); g.fillRect(116, 209, 12, 26);
+      g.fillStyle = gray(150); for (let i = 0; i < 60; i++) g.fillRect(Math.random() * w, Math.random() * 120, 2.5, 2.5);
+    });
+    SH.song = sample((g, w, h) => {
+      g.fillStyle = gray(240); g.font = "300 132px 'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC',sans-serif";
+      g.textAlign = "center"; g.textBaseline = "middle";
+      g.fillText("刻", w / 2, 78); g.fillText("意", w / 2, 218);
+    });
+    SH.ride = sample((g, w, h) => {
+      const peak = (x, y, half, base, v) => { g.fillStyle = gray(v); g.beginPath(); g.moveTo(x - half, base); g.lineTo(x, y); g.lineTo(x + half, base); g.closePath(); g.fill(); };
+      peak(70, 120, 90, 270, 85); peak(170, 70, 110, 270, 110);
+      g.fillStyle = gray(245); g.beginPath(); g.moveTo(170, 70); g.lineTo(196, 102); g.lineTo(178, 96); g.lineTo(164, 108); g.lineTo(150, 94); g.lineTo(144, 102); g.closePath(); g.fill();
+      g.beginPath(); g.moveTo(70, 120); g.lineTo(90, 146); g.lineTo(72, 140); g.lineTo(54, 146); g.closePath(); g.fill();
+      g.strokeStyle = gray(255); g.lineWidth = 6; g.setLineDash([5, 7]); g.beginPath(); g.moveTo(176, 110); g.bezierCurveTo(230, 160, 110, 190, 170, 262); g.stroke();
+      g.fillStyle = gray(230); g.beginPath(); g.arc(205, 40, 14, 0, 7); g.fill();
+    });
+    SH.write = sample((g, w, h) => {
+      g.fillStyle = gray(240); g.font = "500 170px 'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC',sans-serif";
+      g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("写", w / 2, 120);
+      g.fillStyle = gray(120); g.font = "500 44px ui-monospace,Menlo,monospace"; g.fillText("2018", w / 2, 250);
+    });
+  }
+
+  function build(a) {
+    N = a.length / 3;
+    SH.face = new Float32Array(a.length);
+    for (let i = 0; i < a.length; i += 3) { SH.face[i] = a[i] / 1000; SH.face[i + 1] = a[i + 1] / 1000; SH.face[i + 2] = a[i + 2] / 99; }
+    for (let j = 0; j < N; j++) {
+      const ang = Math.random() * 6.283, far = 0.6 + Math.random() * 0.6, f = SH.face;
+      P.push({ hx: f[j * 3], hy: f[j * 3 + 1], l: f[j * 3 + 2], tl: f[j * 3 + 2],
+        x: still ? f[j * 3] : 0.5 + Math.cos(ang) * far, y: still ? f[j * 3 + 1] : 0.45 + Math.sin(ang) * far,
+        vx: 0, vy: 0, d: Math.hypot(f[j * 3] - 0.5, f[j * 3 + 1] - 0.4), ph: Math.random() * 6.28 });
+    }
+    shapes();
+  }
+
+  function morph(name) {
+    if (!SH[name] || name === shape) return;
+    shape = name;
+    say.textContent = LINES[name];
+    const s = SH[name];
+    for (let j = 0; j < N; j++) {
+      const p = P[j];
+      p.hx = s[j * 3]; p.hy = s[j * 3 + 1]; p.tl = s[j * 3 + 2];
+      if (!still) { p.vx += (Math.random() - 0.5) * 6; p.vy += (Math.random() - 0.5) * 6; }
+    }
+    if (still) draw(performance.now()); else start();
+  }
+
+  function burst(x, y) {
+    for (const p of P) {
+      const dx = p.x * W - x, dy = p.y * H - y, d = Math.hypot(dx, dy) + 8;
+      p.vx += dx / d * (2200 / (d + 40)); p.vy += dy / d * (2200 / (d + 40));
+    }
+    start();
+  }
+
   function draw(now) {
     if (!W) { size(); if (!W) { raf = requestAnimationFrame(draw); return; } }
     const t = (now - t0) / 1000;
-    tilt.x += ((ptr.on ? (ptr.x / W - 0.5) : 0) - tilt.x) * 0.06;
-    tilt.y += ((ptr.on ? (ptr.y / H - 0.5) : 0) - tilt.y) * 0.06;
+    tilt.x += ((ptr.on ? ptr.x / W - 0.5 : 0) - tilt.x) * 0.06;
+    tilt.y += ((ptr.on ? ptr.y / H - 0.5 : 0) - tilt.y) * 0.06;
     ctx.clearRect(0, 0, W, H);
-    const paths = cols.map(() => new Path2D());
-    const R = Math.min(W, H) * 0.16, R2 = R * R;
+    const paths = cols.map(() => new Path2D()), R = Math.min(W, H) * 0.16, R2 = R * R, sc = W / 420;
     for (const p of P) {
-      const arrive = still ? 1 : Math.min(1, Math.max(0, (t - p.d * 0.9) / 0.9));
-      const breathe = still ? 0 : Math.sin(t * 1.1 + p.ph) * 0.0018;
-      const tx = (p.hx + tilt.x * p.z * 0.05 + breathe) * W, ty = (p.hy + tilt.y * p.z * 0.04 - breathe) * H;
-      let px = p.x * W, py = p.y * H;
-      if (!still) {
+      p.l += (p.tl - p.l) * 0.08;
+      const z = p.l - 0.5, arrive = still ? 1 : Math.min(1, Math.max(0, (t - p.d * 0.9) / 0.9));
+      const br = still ? 0 : Math.sin(t * 1.1 + p.ph) * 0.0018;
+      const tx = (p.hx + tilt.x * z * 0.05 + br) * W, ty = (p.hy + tilt.y * z * 0.04 - br) * H;
+      let px, py;
+      if (still) { px = tx; py = ty; p.x = p.hx; p.y = p.hy; }
+      else {
+        px = p.x * W; py = p.y * H;
         const k = 0.02 + 0.1 * arrive * arrive;
         p.vx += (tx - px) * k; p.vy += (ty - py) * k;
         const dx = px - ptr.x, dy = py - ptr.y, dd = dx * dx + dy * dy;
         if (dd < R2 && dd > 0.01) { const f = (1 - dd / R2) * 3.2 / Math.sqrt(dd); p.vx += dx * f; p.vy += dy * f; }
-        p.vx *= 0.8; p.vy *= 0.8; px += p.vx; py += p.vy;
-        p.x = px / W; p.y = py / H;
-      } else { px = tx; py = ty; }
-      const s = (0.7 + p.l * 1.7) * (W / 420);
-      paths[p.b].rect(px - s / 2, py - s / 2, s, s);
+        p.vx *= 0.8; p.vy *= 0.8; px += p.vx; py += p.vy; p.x = px / W; p.y = py / H;
+      }
+      const s = (0.7 + p.l * 1.7) * sc;
+      paths[Math.min(BUCKETS - 1, (p.l * BUCKETS) | 0)].rect(px - s / 2, py - s / 2, s, s);
     }
     paths.forEach((pa, i) => { ctx.fillStyle = cols[i]; ctx.fill(pa); });
     if (!still && seen && !document.hidden) raf = requestAnimationFrame(draw);
   }
-  function start() { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); }
-  const move = e => { const r = cv.getBoundingClientRect(); ptr = { x: e.clientX - r.left, y: e.clientY - r.top, on: true }; };
+  function start() { if (still) return; cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); }
+
+  // Pointing: hover or focus a thing to become it; on a phone, the thing in the middle of the screen.
+  const things = [...document.querySelectorAll("[data-shape]")];
+  let back = 0;
+  const pick = el => {
+    clearTimeout(back);
+    things.forEach(t => t.classList.toggle("on", t === el));
+    morph(el ? el.dataset.shape : "face");
+  };
+  const leave = () => { clearTimeout(back); back = setTimeout(() => pick(null), 500); };
+  const touch = matchMedia("(hover: none)").matches;
+  things.forEach(el => {
+    el.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") pick(el); });
+    el.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") leave(); });
+    el.addEventListener("focusin", () => pick(el));
+    el.addEventListener("focusout", leave);
+  });
+  if (touch) {
+    const vis = new Set();
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => e.isIntersecting ? vis.add(e.target) : vis.delete(e.target));
+      const el = things.find(t => vis.has(t));
+      el ? pick(el) : leave();
+    }, { rootMargin: "-55% 0px -30% 0px" });
+    things.forEach(t => io.observe(t));
+  }
+
+  const move = e => { const r = cv.getBoundingClientRect(); ptr = { x: e.clientX - r.left, y: e.clientY - r.top, on: e.pointerType === "mouse" || e.target === cv }; };
   addEventListener("pointermove", move, { passive: true });
-  addEventListener("pointerdown", move, { passive: true });
   document.addEventListener("pointerleave", () => { ptr = { x: -1e4, y: -1e4, on: false }; });
   cv.addEventListener("pointerup", e => { if (e.pointerType !== "mouse") ptr = { x: -1e4, y: -1e4, on: false }; });
+  cv.addEventListener("click", e => {
+    const r = cv.getBoundingClientRect();
+    if (still) { const order = ["face", "town", "song", "ride", "write"]; morph(order[(order.indexOf(shape) + 1) % order.length]); return; }
+    burst(e.clientX - r.left, e.clientY - r.top);
+    say.textContent = "Ow. Give me a second.";
+    setTimeout(() => { say.textContent = LINES[shape]; }, 1800);
+  });
   addEventListener("resize", () => { size(); if (still) draw(performance.now()); });
-  document.addEventListener("visibilitychange", () => { if (!document.hidden && !still) start(); });
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && !still) start(); }).observe(cv);
-  if (matchMedia("(hover: none)").matches) document.getElementById("face-note").textContent = "4,200 points of me · touch to scatter";
-  fetch("/face.json").then(r => r.json()).then(a => { size(); build(a); t0 = performance.now(); start(); });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) start(); });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) start(); }).observe(cv);
+  fetch("/face.json").then(r => r.json()).then(a => { size(); build(a); t0 = performance.now(); if (still) draw(t0); else start(); });
 })();
 </script>
 </body>
