@@ -5,9 +5,9 @@ function start() {
     data: function() {
       return {
         name: "Ada",
-        age: 21,
-        height: 167,
-        description: "An demo person",
+        age: 30,
+        height: 170,
+        description: "A demo person",
         bestFriend: {
           name: "Caren",
           age: 12,

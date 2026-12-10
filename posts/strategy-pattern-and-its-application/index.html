@@ -17,12 +17,12 @@
     <meta name="renderer" content="webkit">
     <meta name="copyright" content="Jiawen Lai">
     
-    <meta name="keywords" content="赖嘉文,Caren Lai,Jiawen Lai">
+    <meta name="keywords" content="赖嘉文,Jiawen Lai">
     
-    <meta name="description" content="A Software Engineer's Blog">
+    <meta name="description" content="《JavaScript 设计模式与开发实践》读书笔记：策略模式及其在前端开发中的应用。">
     <meta http-equiv="Cache-control" content="no-cache">
     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
-    <title>策略模式- JavaScript 设计模式(一) · 赖嘉文的个人网站 - Jiawen Lai&#39;s personal Website</title>
+    <title>策略模式：JavaScript 设计模式（一） · 赖嘉文 Jiawen Lai</title>
     <style type="text/css">
     @font-face {
         font-family: 'Oswald-Regular';
@@ -222,7 +222,29 @@
     </script>
     
 
-<meta name="generator" content="Hexo 5.2.0"></head>
+<meta name="generator" content="Hexo 5.2.0"><link rel="canonical" href="https://www.laijiawen.com/posts/strategy-pattern-and-its-application/">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "策略模式：JavaScript 设计模式（一）",
+ "url": "https://www.laijiawen.com/posts/strategy-pattern-and-its-application/",
+ "datePublished": "2018-10-25",
+ "inLanguage": "zh-Hans",
+ "description": "《JavaScript 设计模式与开发实践》读书笔记：策略模式及其在前端开发中的应用。",
+ "author": {
+  "@type": "Person",
+  "@id": "https://www.laijiawen.com/#jiawen-lai",
+  "name": "Jiawen Lai",
+  "alternateName": "赖嘉文",
+  "url": "https://www.laijiawen.com/"
+ },
+ "isPartOf": {
+  "@id": "https://www.laijiawen.com/#writing"
+ }
+}
+</script>
+</head>
 
     
         <body class="post-body">
@@ -482,7 +504,7 @@ height:50vh;
 <li>环境类 Context，Context 接受客户的请求，随后将请求委托给某一个策略类。</li>
 </ol>
 <p>太麻烦了。而 JavaScript 则由于它丰富的表达能力，可以将<code>calculateBonus</code>函数看成是Context，将<code>Strategies</code>对象看成一组策略，轻松地实现了一个策略模式。</p>
-<h2 id="额外的tips"><a href="#额外的tips" class="headerlink" title="额外的tips"></a>额外的tips</h2><p>上文“中级工程师”版本的写法其实还有个小问题，就是 performanceLevel 这个变量是硬编码的，比如<code>&quot;S&quot;</code>, <code>&quot;A&quot;</code>, <code>&quot;B&quot;</code>。这么短的一个字符可能不会带来什么问题，但假设这个策略的名称比较长，比如<code>&quot;Ada&quot;</code>，那你就很容易敲错，敲错就出 bug 了嘛。</p>
+<h2 id="额外的tips"><a href="#额外的tips" class="headerlink" title="额外的tips"></a>额外的tips</h2><p>上文“中级工程师”版本的写法其实还有个小问题，就是 performanceLevel 这个变量是硬编码的，比如<code>&quot;S&quot;</code>, <code>&quot;A&quot;</code>, <code>&quot;B&quot;</code>。这么短的一个字符可能不会带来什么问题，但假设这个策略的名称比较长，比如<code>&quot;superLongStrategyName&quot;</code>，那你就很容易敲错，敲错就出 bug 了嘛。</p>
 <p>我们可以用ES6的<a target="_blank" rel="noopener" href="http://es6.ruanyifeng.com/#docs/symbol">Symbol</a>和<a target="_blank" rel="noopener" href="http://es6.ruanyifeng.com/#docs/destructuring">解构</a>把它改写一下：</p>
 <figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> PERFORMANCE_LEVEL = &#123;<span class="attr">S</span>:<span class="string">&#x27;S&#x27;</span>, <span class="attr">A</span>: <span class="string">&#x27;A&#x27;</span>, <span class="attr">B</span>: <span class="string">&#x27;B&#x27;</span>&#125;;</span><br><span class="line"><span class="keyword">const</span> &#123;S, A, B&#125;  = PERFORMANCE_LEVEL;</span><br><span class="line"><span class="keyword">const</span> Strategies = &#123;</span><br><span class="line">  [S]: <span class="function"><span class="params">salary</span>=&gt;</span> salary * <span class="number">4</span>,</span><br><span class="line">  [A]: <span class="function"><span class="params">salary</span>=&gt;</span> salary * <span class="number">3</span>,</span><br><span class="line">  [B]: <span class="function"><span class="params">salary</span>=&gt;</span> salary * <span class="number">2</span>,</span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">const</span> calculateBonus = <span class="function">(<span class="params">performanceLevel, salary</span>) =&gt;</span>&#123;</span><br><span class="line">  <span class="keyword">return</span> Strategies[performanceLevel](salary);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">calculateBonus(S, <span class="number">15000</span>); <span class="comment">// 60000</span></span><br></pre></td></tr></table></figure>
 
@@ -630,24 +652,6 @@ height:50vh;
         
             
                 <a href="https://github.com/theJiawen" class="iconfont-archer github" target="_blank" title=github></a>
-            
-        
-    
-        
-    
-        
-    
-        
-    
-        
-    
-        
-    
-        
-    
-        
-            
-                <a href="https://twitter.com/profileCaren" class="iconfont-archer twitter" target="_blank" title=twitter></a>
             
         
     
